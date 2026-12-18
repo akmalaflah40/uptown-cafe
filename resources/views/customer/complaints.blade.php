@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('title','Tiket Pengaduan Saya')
+@section('content')<section class="section"><div class="section-head"><div><span class="eyebrow">CUSTOMER CARE</span><h1>Riwayat Pengaduan</h1><p>Pantau perkembangan pengaduan melalui nomor tiket.</p></div><a class="btn" href="{{ route('contact') }}">Buat Pengaduan</a></div>
+<div class="card" style="padding:20px;overflow:auto"><table class="table"><thead><tr><th>No. Tiket</th><th>Subjek</th><th>Tanggal</th><th>Status</th><th>Balasan Admin</th></tr></thead><tbody>@forelse($complaints as $item)<tr><td><b>{{ $item->ticket_no }}</b></td><td>{{ $item->subject }}<br><small>{{ $item->message }}</small></td><td>{{ $item->created_at->format('d/m/Y H:i') }}</td><td><span class="pill">{{ $item->status }}</span></td><td>{{ $item->response ?: 'Belum ada balasan.' }}</td></tr>@empty<tr><td colspan="5">Belum ada pengaduan.</td></tr>@endforelse</tbody></table></div></section>@endsection
